@@ -20,17 +20,36 @@ window.CONFIG_SITE = {
   // No Stripe, depois do pagamento, redirecione para:
   //   https://brasileiranaespanha.es/consultoria/seu-caso/
   pagamento: {
-    essencial: "https://buy.stripe.com/test_9B6cN51D5eJc7JY5gg9R600",
-    completa: "https://buy.stripe.com/test_14A4gza9B30uggugYY9R602",
-    acompanhamento: "https://buy.stripe.com/test_fZucN581t7gK3tI3889R601"
+    essencial: "https://buy.stripe.com/test_14A4gz1D544ye8m9ww9R603",
+    completa: "https://buy.stripe.com/test_cNi5kDchJ7gKd4ibEE9R604",
+    acompanhamento: "https://buy.stripe.com/test_9B614nchJ7gK3tIgYY9R605"
   },
 
   // Agenda (Cal.com): um evento para cada formato (ex.: "https://cal.com/seu-usuario/essencial")
-agenda: {
-  essencial: "https://cal.com/brasileiranaespanha/essencial",
-  completa: "https://cal.com/brasileiranaespanha/completa",
-  acompanhamento: "https://cal.com/brasileiranaespanha/acompanhamento"
-}
+  agenda: {
+    essencial: "https://cal.com/brasileiranaespanha/essencial",
+    completa: "https://cal.com/brasileiranaespanha/completa",
+    acompanhamento: "https://cal.com/brasileiranaespanha/acompanhamento"
+  },
+
+  // ---------- PROMOÇÃO (Black Friday) ----------
+  // Aparece sozinha entre "inicio" e "fim" e some depois.
+  // O "-03:00" no fim das datas quer dizer horário de Brasília.
+  // "cupom" é o código de promoção criado no Stripe para cada formato.
+  // Para desligar antes da hora: ativa: false
+  promocao: {
+    ativa: true,
+    nome: "Black Friday",
+    inicio: "2026-11-26T00:00:00-03:00",
+    fim: "2026-11-30T23:59:59-03:00",
+    textoFim: "segunda, 30/11, às 23:59 (horário de Brasília)",
+    vagas: 10,   // só para o texto; o limite real é o código BLACKFRIDAY no Stripe (máx. 10 usos)
+    formatos: {
+      essencial:      { normal: "€49,90",  promo: "€39,90",  desconto: "20%", cupom: "BLACKFRIDAY" },
+      completa:       { normal: "€79,90",  promo: "€63,90",  desconto: "20%", cupom: "BLACKFRIDAY" },
+      acompanhamento: { normal: "€159,90", promo: "€127,90", desconto: "20%", cupom: "BLACKFRIDAY" }
+    }
+  }
 };
 
 /* --------------------------------------------------------------------------

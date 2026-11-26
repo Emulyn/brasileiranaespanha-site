@@ -165,7 +165,17 @@
     } else {
       painel = $("#resultado-pagamento");
       $("[data-nome-formato]", painel).textContent = NOMES[dados.formato];
+      var promoFormato = window.PROMO_ATIVA && window.PROMO_ATIVA[dados.formato];
+      if (promoFormato) {
+        $("[data-nome-formato]", painel).textContent = NOMES[dados.formato] +
+          ", com " + promoFormato.desconto + " de desconto (" + promoFormato.promo + " em vez de " + promoFormato.normal + ")";
+      }
       var link = ((c.pagamento || {})[dados.formato] || "").trim();
+      // Promoção ativa (js/promo.js): já manda o cupom aplicado no Stripe
+      var promo = window.PROMO_ATIVA && window.PROMO_ATIVA[dados.formato];
+      if (link && promo && promo.cupom) {
+        link += (link.indexOf("?") > -1 ? "&" : "?") + "prefilled_promo_code=" + encodeURIComponent(promo.cupom);
+      }
       var btn = $("[data-pagar]", painel);
       if (link) {
         btn.href = link;

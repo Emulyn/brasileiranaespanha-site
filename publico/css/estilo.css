@@ -611,3 +611,16 @@ button.botao:disabled { opacity: .45; cursor: not-allowed; }
 
 /* Campo anti-robô: fora da tela, invisível para pessoas */
 .armadilha { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* --------------------------------------------------------------------------
+   Promoção (faixa no topo, selo de desconto e aviso nos formatos)
+   -------------------------------------------------------------------------- */
+.faixa-promo { background: var(--vinho); color: var(--papel); font-size: .95rem; }
+.faixa-promo .envoltorio { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1.2rem; padding-block: .65rem; text-align: center; }
+.faixa-promo strong { color: var(--ouro); }
+.faixa-promo__tempo { opacity: .9; white-space: nowrap; }
+.faixa-promo a { color: var(--papel); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+.faixa-promo a:hover { color: var(--ouro); }
+.selo-promo { display: block; width: fit-content; margin-top: .6rem; font-family: var(--sans); font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--vinho); color: #fff; padding: .3rem .6rem; border-radius: 4px; }
+.formato--destaque .selo-promo { background: var(--ouro); color: var(--tinta); }
+.aviso-promo { background: #F6E3E1; color: var(--vinho); font-weight: 600; padding: .9rem 1.1rem; border-radius: 10px; margin-bottom: 1.6rem; }
