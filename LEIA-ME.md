@@ -81,16 +81,16 @@ publico/                      → vai para o ar (Netlify)
   conteudo/                   → Vídeos
   contato/                    → Contato
   aviso-legal/                → Aviso legal e privacidade
-  avios-na-pratica/           → Página de inscrição do aulão Avios na Prática
   css/estilo.css              → cores e fontes (variáveis no topo)
   js/config.js                → links e serviços
   js/fluxo.js                 → lógica dos formulários e da agenda
   img/                        → fotos
   _headers                    → cabeçalhos de segurança (Netlify)
-  _redirects, .htaccess       → regras de roteamento
+  _redirects, .htaccess       → bloqueio do curso
   robots.txt, sitemap.xml     → Google
 
-rascunhos/                    → materiais ainda não publicados (.gitignore)
+rascunhos/                    → NÃO vai para o GitHub nem para o ar (.gitignore)
+  avios-na-pratica/           → curso bloqueado
 ```
 
 O menu e o rodapé se repetem em todas as páginas. Para mudar um link em todas de uma vez: **Cmd + Shift + H** no VS Code.
@@ -107,10 +107,9 @@ git commit -m "o que você mudou"
 git push
 ```
 
-## Curso "Avios na Prática": página de inscrição
+## Curso "Avios na Prática": bloqueado
 
-Página pública: `https://brasileiranaespanha.es/avios-na-pratica/`.
-Os arquivos ficam em `publico/avios-na-pratica/`. O checkout é Revolut Pro por €30; após a confirmação, a equipe envia o link de acesso por e-mail. Os documentos legais da subpasta ainda precisam dos dados definitivos do responsável.
+A página existe só em `rascunhos/avios-na-pratica/`, que fica fora da pasta `publico` e fora do GitHub. Para lançar, siga os passos do comentário no início desse arquivo.
 
 ## Ideias para o futuro (Fase 3 do projeto)
 
